@@ -155,40 +155,23 @@
 <div class="mono tag">01 / Projects</div><h2>Selected work<span>.</span></h2>
 <div class="cards">
 <article>
-<div class="art plan"><div class="display"><div class="mono"><svg aria-hidden="true"
-  class="lucide lucide-file-code-2"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4" />
-  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
-  <path d="m5 12-3 3 3 3" />
-  <path d="m9 18 3-3-3-3" />
-</svg> terraform.plan.json</div><div class="warning"><svg aria-hidden="true"
-  class="lucide lucide-triangle-alert"
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
->
-  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
-  <path d="M12 9v4" />
-  <path d="M12 17h.01" />
-</svg> Database replacement</div><div class="metric"><div><strong>6</strong>Dependencies</div><div><strong>+$544.04</strong>Est. monthly cost change</div></div></div></div>
-<div class="body"><div class="mono">Infrastructure as code · Dec 2026</div><h3>PlanVerdict</h3><p>A Terraform plan reviewer that flags destructive changes, traces dependent resources and estimates AWS costs before deployment.</p>
-<div class="chips">Python|Terraform|AWS|Docker</div>
+<div class="art plan"><div class="display">
+<div class="mono">Database replacement</div>
+<svg class="impact-preview" viewBox="0 0 310 104" role="img" aria-label="The database feeds two API servers, a worker and a parameter. The servers connect to logs and a load balancer.">
+  <path class="routes" d="M62 52C90 52 86 13 115 13M62 52C90 52 86 39 115 39M62 52C90 52 86 65 115 65M62 52C90 52 86 91 115 91M193 13C216 13 206 34 230 34M193 39L230 34M193 13C215 13 205 70 230 70"/>
+  <g class="source"><rect x="1" y="36" width="62" height="32" rx="8"/><text x="32" y="56">RDS</text></g>
+  <g class="direct">
+    <rect x="115" y="3" width="78" height="20" rx="6"/><text x="154" y="17">API A</text>
+    <rect x="115" y="29" width="78" height="20" rx="6"/><text x="154" y="43">API B</text>
+    <rect x="115" y="55" width="78" height="20" rx="6"/><text x="154" y="69">Worker</text>
+    <rect x="115" y="81" width="78" height="20" rx="6"/><text x="154" y="95">Parameter</text>
+  </g>
+  <g class="indirect"><rect x="230" y="20" width="79" height="28" rx="6"/><text x="269" y="38">Balancer</text>
+  <rect x="230" y="56" width="79" height="28" rx="6"/><text x="269" y="74">Logs</text></g>
+</svg>
+</div></div>
+<div class="body"><div class="mono">Infrastructure as code · Dec 2026</div><h3>PlanVerdict</h3><p>An interactive map shows which AWS resources a Terraform change could affect and how much it could cost.</p>
+<div class="chips">Python|Terraform|AWS|Next.js</div>
 <details><summary>Explore the database example <svg aria-hidden="true"
   class="lucide lucide-plus"
   xmlns="http://www.w3.org/2000/svg"
@@ -203,7 +186,7 @@
 >
   <path d="M5 12h14" />
   <path d="M12 5v14" />
-</svg></summary><p>A rename in the sample plan would destroy the existing database before creating its replacement. The Python engine reads the plan JSON, flags IAM risks and scores changes from 0 to 100 without needing AWS credentials.</p><p>I packaged the reviewer as a CLI and Docker image. A GitHub Actions workflow posts findings directly on pull requests and exports SARIF reports.</p><a href="https://planverdict.vercel.app/review?sample=prod-db-replacement">Inspect the sample <svg aria-hidden="true"
+</svg></summary><p>Renaming the database would replace it. The map traces six resources that depend on it, from the API servers to the load balancer. The plan also adds an estimated $544.04 per month.</p><p>I built a Python engine with 26 checks and a Next.js interface that animates the dependency paths. The same checks run in the CLI and GitHub Actions.</p><a href="https://planverdict.vercel.app/review?sample=prod-db-replacement">Explore the map <svg aria-hidden="true"
   class="lucide lucide-arrow-up-right"
   xmlns="http://www.w3.org/2000/svg"
   width="24"

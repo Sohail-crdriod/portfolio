@@ -146,3 +146,17 @@ h1{word-spacing:.045em;letter-spacing:-.065em}
 @media(max-width:1150px){.infra{width:68%;left:94%;top:78%}}
 @media(max-width:700px){.infra{width:min(150%,680px);top:85%;left:50%;transform:translate(-48%,-50%)}.service{width:48px}.node1{width:54px}}
 @media(max-width:380px){.infra{top:84%}}
+
+.plan .impact-preview{display:block;width:100%;height:110px;margin-top:12px}
+.impact-preview .routes{fill:none;stroke:var(--orange);stroke-dasharray:5 4;stroke-width:1.5}
+.impact-preview rect{fill:#271e19;stroke:var(--orange)}
+.impact-preview .source rect{fill:#411d2c;stroke:#ff849a}
+.impact-preview text{fill:white;text-anchor:middle;font:600 11px sans-serif}
+@media(prefers-reduced-motion:no-preference){
+  .impact-preview .routes{animation:trace-route 1.5s linear infinite}
+  .impact-preview g{animation:light-up 4s ease-out infinite}
+  .impact-preview .direct{animation-delay:.6s}
+  .impact-preview .indirect{animation-delay:1.2s}
+}
+@keyframes trace-route{to{stroke-dashoffset:-36}}
+@keyframes light-up{15%{filter:drop-shadow(0 0 3px #ff92548a)}}
