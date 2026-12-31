@@ -62,7 +62,7 @@ article:hover .display{transform:translateY(-5px)}
 .metric{gap:10%;font-size:14px;color:var(--muted)}.metric strong{display:block;font-size:32px;letter-spacing:-.04em}
 .display .metric{font-size:12px}.display strong{font-size:22px;color:white}
 .chart{display:grid;grid-template-columns:45px 1fr 35px;align-items:center;gap:13px;font-size:14px;margin-top:25px}
-.chart b{background:#86caff;height:15px;border-radius:3px;width:73%}.chart:last-child b{width:100%;background:#69ded5}
+.chart b{background:#86caff;height:15px;border-radius:3px;width:calc(100% * 22 / 28)}.chart:last-child b{width:100%;background:#69ded5}
 .body,.tools>div{padding:clamp(22px,2.5vw,42px)}
 h3{font-size:clamp(28px,2.6vw,42px);margin:12px 0 16px}
 .body>p{min-height:5.25em}
