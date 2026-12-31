@@ -107,3 +107,44 @@ if(location.protocol==='file:'){
   resume.target='_blank';
   resume.rel='noopener';
 }
+
+// Connect the visible step edges after the grid switches between rows and columns.
+const workflows=all('.pipeline');
+const switches=all('.flow-switch button');
+function drawRoutes(panel){
+  if(panel.hidden)return;
+  const boxes=[...panel.querySelectorAll('button')];
+  const vertical=boxes[0].offsetTop!==boxes[1].offsetTop;
+  const routes=panel.querySelector('.routes');
+  routes.replaceChildren(...boxes.slice(1).map((to,i)=>{
+    const from=boxes[Math.min(i,2)];
+    const x=from.offsetLeft+from.offsetWidth*(vertical ? 0.5 : 1);
+    const y=from.offsetTop+from.offsetHeight*(vertical ? 1 : 0.5);
+    const endX=to.offsetLeft+(vertical?to.offsetWidth/2:0);
+    const endY=to.offsetTop+(vertical?0:to.offsetHeight/2);
+    const midX=(x+endX)/2,midY=(y+endY)/2;
+    const curve=vertical ? [x,midY,endX,midY] : [midX,y,midX,endY];
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',`M${x} ${y} C${curve} ${endX} ${endY}`);
+    return path;
+  }));
+}
+function showStep(step){
+  for(const item of step.parentElement.querySelectorAll('button')){
+    item.setAttribute('aria-pressed',item===step);
+  }
+  $('#flow-detail').textContent=step.dataset.detail;
+}
+const flowResize=new ResizeObserver(entries=>entries.forEach(entry=>drawRoutes(entry.target)));
+workflows.forEach(panel=>{
+  flowResize.observe(panel);
+  panel.querySelectorAll('button').forEach(step=>step.onclick=()=>showStep(step));
+});
+switches.forEach(choice=>choice.onclick=()=>{
+  switches.forEach(item=>item.setAttribute('aria-pressed',item===choice));
+  const selected=document.getElementById(choice.getAttribute('aria-controls'));
+  workflows.forEach(panel=>panel.hidden=panel!==selected);
+  showStep(selected.querySelector('[aria-pressed=true]'));
+  drawRoutes(selected);
+});
+showStep($('#orders button'));

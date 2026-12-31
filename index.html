@@ -376,6 +376,30 @@
 </svg>Services</button></div>
 <p aria-live="polite" id="step">The website starts a REST request, such as a request for product recommendations.</p></div></div></div>
 <div class="job"><div><h3>MTAB Technology</h3><div class="mono">Jan – Apr 2026</div></div><div><h4>DevOps Engineer Intern</h4><p>I connected Shopify and Zoho Inventory through Zoho Flow to sync 20+ orders a day and automate invoices and payments. I also wrote Deluge scripts to update manufacturing tasks as deadlines approached.</p>
+<div class="flow mtab">
+  <div class="flow-head">
+    <div class="mono">Shopify × Zoho</div>
+    <div class="flow-switch" role="group" aria-label="Choose a workflow">
+      <button aria-pressed="true" aria-controls="orders">Orders</button>
+      <button aria-pressed="false" aria-controls="refunds">Refunds</button>
+    </div>
+  </div>
+  <div class="pipeline" id="orders" role="group" aria-label="Orders workflow steps">
+    <button aria-pressed="true" data-detail="A new Shopify order starts the workflow. I connected Shopify to Zoho Inventory to sync more than 20 orders a day."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>Shopify</button>
+    <button aria-pressed="false" data-detail="Zoho Flow sends the order details to Zoho Inventory so the team can skip retyping them."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h6v6H3zM15 2h6v6h-6zM15 16h6v6h-6zM9 12h3V5h3M12 12v7h3"/></svg>Zoho Flow</button>
+    <button aria-pressed="false" data-detail="Zoho Inventory receives the sales order. Its details feed both invoicing and payment processing."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Zoho Inventory</button>
+    <button aria-pressed="false" data-detail="The workflow creates an invoice from the synced order, saving the team a second round of data entry."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 22V2l3 2 4-2 4 2 3-2v20l-3-2-4 2-4-2-3 2ZM9 9h6M9 14h4"/></svg>Invoice</button>
+    <button aria-pressed="false" data-detail="I automated payment processing alongside invoicing as part of the order sync."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 10h20M6 15h3"/></svg>Payment</button>
+    <svg class="routes" aria-hidden="true"></svg>
+  </div>
+  <div class="pipeline" id="refunds" role="group" aria-label="Refunds workflow steps" hidden>
+    <button aria-pressed="true" data-detail="I used the Shopify API to bring refund details into the sales return workflow."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>Shopify API</button>
+    <button aria-pressed="false" data-detail="The automation turns the refund details into a sales return, replacing manual entry for each refund."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10h12a6 6 0 0 1 0 12h-4M8 5l-5 5 5 5"/></svg>Sales return</button>
+    <button aria-pressed="false" data-detail="The Zoho Inventory API records the return. Automating refunds saved the team more than two hours a day."><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>Zoho Inventory API</button>
+    <svg class="routes" aria-hidden="true"></svg>
+  </div>
+  <p aria-live="polite" id="flow-detail"></p>
+</div>
 <div class="metric"><div><strong>95%</strong>Less manual data entry</div><div><strong>2+ hours</strong>Saved daily on refunds</div></div></div></div></section>
 <section id="skills" class="wrap block"><div class="mono tag">03 / Skills</div><h2>Technical toolkit<span>.</span></h2>
 <div class="tools">
